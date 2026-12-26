@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>部屋を開く</title>
+<p>部屋を開いてるよ…</p>
+<script>
+const t=new URLSearchParams(location.search).get('thread')||'';
+if(/^[0-9a-fA-F-]{36}$/.test(t)) setTimeout(()=>location.href='hatch://thread/'+t,600);
+</script>
