@@ -1,7 +1,6 @@
 <!doctype html><meta charset="utf-8"><title>部屋を開く</title>
-<p>候補</p><div id="links"></div>
+<p>部屋を開いてるよ…</p>
 <script>
 const t=new URLSearchParams(location.search).get('thread')||'';
-const urls=['hatch://thread/'+t,'hatch://chat/'+t,'muse://thread/'+t,'muse://chat/'+t,'https://muse.ai/chat/'+t,'https://muse.ai/thread/'+t,'hatch://thread?id='+t,'hatch://chat?id='+t];
-document.getElementById('links').innerHTML=urls.map(u=>'<p><a href="'+u+'">'+u.split('/')[0]+' '+u.split('/')[2]+'</a></p>').join('');
+if(/^[0-9a-fA-F-]{36}$/.test(t)) setTimeout(()=>location.href='https://muse.ai/chat/'+t,300);
 </script>
