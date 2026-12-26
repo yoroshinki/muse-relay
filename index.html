@@ -1,6 +1,6 @@
-<!doctype html><meta charset="utf-8"><title>部屋を開く</title>
-<p>部屋を開いてるよ…</p>
+<!doctype html><meta charset="utf-8"><title>候補</title><div id="l"></div>
 <script>
 const t=new URLSearchParams(location.search).get('thread')||'';
-if(/^[0-9a-fA-F-]{36}$/.test(t)) setTimeout(()=>location.href='https://muse.ai/chat/'+t,300);
+const u=['https://muse.ai/chats/'+t,'https://muse.ai/chat?chat='+t,'https://muse.ai/chat?thread='+t,'https://muse.ai/?chat='+t,'https://muse.ai/side-chat/'+t,'https://muse.ai/conversation/'+t];
+document.getElementById('l').innerHTML=u.map(x=>'<p><a href="'+x+'">'+x.replace('https://muse.ai','')+'</a></p>').join('');
 </script>
