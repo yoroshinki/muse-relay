@@ -6,6 +6,6 @@ const q=new URLSearchParams(location.search),t=q.get('thread')||'',p=q.get('p')|
 if(/^[0-9a-fA-F-]{36}$/.test(t)){
  const paths=['thread','chat','chats','side-chat','conversation','threads'];
  document.getElementById('links').innerHTML=paths.map(x=>'<p><a href="hatch://'+x+'/'+t+'">'+x+'</a></p>').join('');
- setTimeout(()=>location.href='hatch://'+p+'/'+t,600);
+ if(p!=='none') setTimeout(()=>location.href='hatch://'+p+'/'+t,600);
 }
 </script>
